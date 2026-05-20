@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Department Admin Dashboard</title>
+
+    <link rel="stylesheet"
+          href="/css/style.css">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>Department Admin</h2>
+
+        <button>
+            Dashboard
+        </button>
+
+        <button onclick="logoutUser()">
+            Logout
+        </button>
+
+    </div>
+
+
+
+    <!-- Main -->
+
+    <div class="main-content">
+
+        <div class="topbar">
+
+            <h1>
+                Department Dashboard
+            </h1>
+
+            <h3 id="adminEmail"></h3>
+
+        </div>
+
+
+
+        <!-- Cards -->
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h2>Total Reports</h2>
+
+                <p id="totalReports">
+                    0
+                </p>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2>Pending</h2>
+
+                <p id="pendingReports">
+                    0
+                </p>
+
+            </div>
+
+
+
+            <div class="card">
+
+                <h2>Resolved</h2>
+
+                <p id="resolvedReports">
+                    0
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Complaints -->
+
+        <div class="form-box"
+             style="margin-top:30px; width:100%;">
+
+            <h2>
+                Department Complaints
+            </h2>
+
+            <div id="adminIssueList">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/js/script.js"></script>
+
+<script>
+
+    const email =
+        localStorage.getItem(
+            "userEmail"
+        );
+
+    document.getElementById(
+        "adminEmail"
+    ).innerText = email;
+
+
+
+    loadDepartmentIssues();
+
+</script>
+
+</body>
+</html>

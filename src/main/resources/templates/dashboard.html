@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Civic Issue Dashboard</title>
+
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div class="dashboard">
+
+    <!-- Sidebar -->
+
+    <div class="sidebar">
+
+        <h2>Civic Issue</h2>
+
+        <button onclick="showSection('homeSection')">
+            Dashboard
+        </button>
+
+        <button onclick="showSection('reportSection')">
+            Report Issue
+        </button>
+
+        <button onclick="showSection('reportsSection')">
+            My Reports
+        </button>
+
+        <button onclick="showSection('leaderboardSection')">
+            Leaderboard 🏆
+        </button>
+
+        <button onclick="logoutUser()">
+            Logout
+        </button>
+
+    </div>
+
+
+
+    <!-- Main Content -->
+
+    <div class="main-content">
+
+        <!-- Topbar -->
+
+        <div class="topbar">
+
+            <h1>Citizen Dashboard</h1>
+
+            <div class="user-info">
+
+                <h3 id="pointsText">
+                    🏆 0 Points
+                </h3>
+
+                <h3 id="roleText"></h3>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Dashboard Home -->
+
+        <div id="homeSection" class="section">
+
+            <div class="cards">
+
+                <div class="card">
+                    <h2>Total Reports</h2>
+                    <p id="totalReports">0</p>
+                </div>
+
+                <div class="card">
+                    <h2>Pending</h2>
+                    <p id="pendingReports">0</p>
+                </div>
+
+                <div class="card">
+                    <h2>Resolved</h2>
+                    <p id="resolvedReports">0</p>
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Report Issue -->
+
+        <div id="reportSection"
+             class="section"
+             style="display:none;">
+
+            <div class="report-container">
+
+                <h2>Report Civic Issue</h2>
+
+
+
+                <!-- Upload Image -->
+
+                <div class="report-box">
+
+                    <h3>1. Upload Photo</h3>
+
+                    <input type="file"
+                           id="issueImage">
+
+                </div>
+
+
+
+                <!-- Issue Details -->
+
+                <div class="report-box">
+
+                    <h3>2. Provide Details</h3>
+
+                    <div class="title-row">
+
+                        <select id="issueCategory">
+
+                            <option value="Road">Road</option>
+
+                            <option value="Water">Water</option>
+
+                            <option value="Electricity">Electricity</option>
+
+                            <option value="Sanitation">Sanitation</option>
+
+                        </select>
+
+                        <input type="text"
+                               id="issueTitle"
+                               placeholder="Enter issue title">
+
+                    </div>
+
+                    <textarea id="issueDescription"
+                              placeholder="Describe the issue"></textarea>
+
+                </div>
+
+
+
+                <!-- Location -->
+
+                <div class="report-box">
+
+                    <h3>3. Set Location</h3>
+
+                    <button onclick="getLocation()"
+                            class="location-btn">
+
+                        Use Current Location
+
+                    </button>
+
+                    <p id="locationText">
+                        Location not selected
+                    </p>
+
+                </div>
+
+
+
+                <!-- Submit -->
+
+                <button onclick="reportIssue()"
+                        class="submit-btn">
+
+                    Submit Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- My Reports -->
+
+        <div id="reportsSection"
+             class="section"
+             style="display:none;">
+
+            <div class="form-box">
+
+                <h2>My Reports</h2>
+
+                <div id="issueList"></div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- Leaderboard -->
+
+        <div id="leaderboardSection"
+             class="section"
+             style="display:none;">
+
+            <div class="form-box">
+
+                <h2>Leaderboard 🏆</h2>
+
+                <div id="leaderboardList"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="/js/script.js"></script>
+
+<script>
+
+    const email = localStorage.getItem("userEmail");
+
+    document.getElementById("roleText").innerText =
+        email;
+
+    loadMyIssues();
+
+</script>
+
+</body>
+</html>
